@@ -1,23 +1,20 @@
-// script.js
-
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.querySelector('.grid-container');
 
     if (container) {
         container.addEventListener('click', function(e) {
-            // Check if we clicked a segment (span)
+            // Find the closest element with the class 'segment'
             const clickedSegment = e.target.closest('.segment');
             
             if (clickedSegment) {
-                // 1. Get the ID of the clicked segment
                 const segmentId = clickedSegment.getAttribute('data-segment-id');
                 
-                // 2. Remove highlight from ALL segments in the document
+                // 1. Remove highlight from ALL sentences
                 document.querySelectorAll('.segment').forEach(el => {
                     el.classList.remove('active-segment');
                 });
 
-                // 3. Highlight all segments matching this ID (English & Sanskrit)
+                // 2. Highlight all segments with this ID (English + Sanskrit)
                 if (segmentId) {
                     const targets = document.querySelectorAll(`.segment[data-segment-id="${segmentId}"]`);
                     targets.forEach(el => {
